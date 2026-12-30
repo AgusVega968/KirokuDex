@@ -4,15 +4,16 @@ import { obtenerAnimes } from "../services/anilist"
 const Explorar = () => {
   const [animes, setAnimes] = useState([])
   const [cargando, setCargando] = useState(true)
-
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     const cargarAnimes = async () => {
       try {
-        const datos = await obtenerAnimes()
+       const datos = await obtenerAnimes()
         setAnimes(datos)
       } catch (error) {
-        alert("Error al cargar los animes:", error)
+        console.error("Error al cargar los animes:", error)
+        setError("No pudimos cargar los animes. Intente nuevamente.")
       } finally {
         setCargando(false)
       }
@@ -27,7 +28,9 @@ const Explorar = () => {
       <p>Encontrá tus animes y personajes favoritos.</p>
 
       {cargando && <p>Cargando animes...</p>}
+      {error && <p>{error}</p>}
 
+{!cargando && !error && (
       <section>
         {animes.map((anime) => (
           <article key={anime.id}>
@@ -42,6 +45,7 @@ const Explorar = () => {
           </article>
         ))}
       </section>
+      )}
     </main>
   )
 }
