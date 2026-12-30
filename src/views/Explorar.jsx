@@ -11,6 +11,14 @@ const Explorar = () => {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
 
+  const agregarAnime = (anime) => {
+  setAnimesColeccion((animesActuales) => {
+  const animeEncontrado = animesActuales.find((animeGuardado) => animeGuardado.id === anime.id )
+  if (animeEncontrado) 
+  return animesActuales
+  return [...animesActuales, anime]
+  })
+}
   useEffect(() => {
     const cargarAnimes = async () => {
       try {
@@ -41,12 +49,10 @@ const Explorar = () => {
           <article key={anime.id}>
             <h2>{anime.title.english || anime.title.romaji}</h2>
 
-            <img
-              src={anime.coverImage.large}
-              alt={anime.title.romaji}
-            />
+            <img src={anime.coverImage.large} alt={anime.title.romaji}/>
 
             <p>Episodios: {anime.episodes || "No especificado"}</p>
+            <button onClick={() => agregarAnime(anime)}> Agregar a mi colección </button>
           </article>
         ))}
       </section>
