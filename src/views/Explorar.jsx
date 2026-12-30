@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react"
 import { obtenerAnimes } from "../services/anilist"
+import { useContext } from "react"
+import { ColeccionContext } from "../context/ColeccionContext"
 
 const Explorar = () => {
+  const { animes: animesColeccion, setAnimes: setAnimesColeccion } = useContext(ColeccionContext)
+  console.log("Animes de mi colección:", animesColeccion)
+
   const [animes, setAnimes] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)

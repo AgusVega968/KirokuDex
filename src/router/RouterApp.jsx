@@ -5,9 +5,11 @@ import { Explorar } from "../views/Explorar"
 import { MiColeccion } from "../views/MiColeccion"
 import { Contacto } from "../views/Contacto"
 import { Header } from "../components/Header"
+import { ProveedorColeccion } from "../context/ColeccionContext"
 
 const RouterApp = () => {
   return (
+    <ProveedorColeccion>
     <BrowserRouter>
     <Header/>
       <Routes>
@@ -17,7 +19,7 @@ const RouterApp = () => {
         <Route path="/contacto" element={<Contacto />} />
       </Routes>
     </BrowserRouter>
+    </ProveedorColeccion>
   )
 }
-
 export { RouterApp }
