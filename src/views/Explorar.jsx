@@ -3,6 +3,8 @@ import { obtenerAnimes } from "../services/anilist"
 
 const Explorar = () => {
   const [animes, setAnimes] = useState([])
+  const [cargando, setCargando] = useState(true)
+
 
   useEffect(() => {
     const cargarAnimes = async () => {
@@ -11,6 +13,8 @@ const Explorar = () => {
         setAnimes(datos)
       } catch (error) {
         alert("Error al cargar los animes:", error)
+      } finally {
+        setCargando(false)
       }
     }
 
@@ -21,6 +25,8 @@ const Explorar = () => {
     <main>
       <h1>Explorar Anime</h1>
       <p>Encontrá tus animes y personajes favoritos.</p>
+
+      {cargando && <p>Cargando animes...</p>}
 
       <section>
         {animes.map((anime) => (
