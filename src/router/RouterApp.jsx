@@ -4,10 +4,12 @@ import { Home } from "../views/Home"
 import { Explorar } from "../views/Explorar"
 import { MiColeccion } from "../views/MiColeccion"
 import { Contacto } from "../views/Contacto"
+import { Header } from "../components/Header"
 
 const RouterApp = () => {
   return (
     <BrowserRouter>
+    <Header/>
       <Routes>
        <Route path="/" element={<Home />} />
         <Route path="/explorar" element={<Explorar />} />
