@@ -16,7 +16,7 @@ const Explorar = () => {
   const animeEncontrado = animesActuales.find((animeGuardado) => animeGuardado.id === anime.id )
   if (animeEncontrado) 
   return animesActuales
-  return [...animesActuales, anime]
+  return [...animesActuales, { ...anime, estado: "Pendiente" }]
   })
 }
   useEffect(() => {
