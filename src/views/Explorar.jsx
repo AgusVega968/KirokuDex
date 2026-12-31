@@ -28,11 +28,17 @@ const Explorar = () => {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
   const [generoSeleccionado, setGeneroSeleccionado] = useState("Todos")
+  const [busqueda, setBusqueda] = useState("")
 
   const generos = [...new Set(animes.flatMap((anime) => anime.genres))]
-  const animesFiltrados = generoSeleccionado === "Todos"
-  ? animes
-  : animes.filter((anime) => anime.genres.includes(generoSeleccionado))
+  const animesFiltrados = animes.filter((anime) => {
+    
+  const coincideGenero = generoSeleccionado === "Todos" ||anime.genres.includes(generoSeleccionado)
+
+  const nombreAnime = (anime.title.english || anime.title.romaji).toLowerCase()
+  const coincideBusqueda = nombreAnime.includes(busqueda.toLowerCase())
+  return coincideGenero && coincideBusqueda
+})
 
   const agregarAnime = (anime) => {
   setAnimesColeccion((animesActuales) => {
@@ -62,8 +68,11 @@ const Explorar = () => {
     <main>
       <h1>Explorar Anime</h1>
       <p>Encontrá tus animes y personajes favoritos.</p>
-      <label htmlFor="genero">Filtrar por género:</label>
 
+      <label htmlFor="busqueda">Buscar anime:</label>
+      <input type="text" id="busqueda" placeholder="Escribí el nombre de un anime..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)}/>
+      
+      <label htmlFor="genero">Filtrar por género:</label>
       <select id="genero" value={generoSeleccionado} onChange={(e) => setGeneroSeleccionado(e.target.value)}>
       <option value="Todos">Todos los géneros</option>
 
