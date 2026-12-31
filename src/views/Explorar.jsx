@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import { obtenerAnimes } from "../services/anilist"
-import { useContext } from "react"
 import { ColeccionContext } from "../context/ColeccionContext"
+import { TarjetaAnime } from "../components/TarjetaAnime"
 
 const Explorar = () => {
   const { animes: animesColeccion, setAnimes: setAnimesColeccion } = useContext(ColeccionContext)
@@ -46,14 +46,10 @@ const Explorar = () => {
 {!cargando && !error && (
       <section>
         {animes.map((anime) => (
-          <article key={anime.id}>
-            <h2>{anime.title.english || anime.title.romaji}</h2>
-
-            <img src={anime.coverImage.large} alt={anime.title.romaji}/>
-
-            <p>Episodios: {anime.episodes || "No especificado"}</p>
+          <div key={anime.id}>
+           <TarjetaAnime anime={anime} />
             <button onClick={() => agregarAnime(anime)}> Agregar a mi colección </button>
-          </article>
+          </div>
         ))}
       </section>
       )}

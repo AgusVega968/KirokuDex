@@ -1,5 +1,6 @@
 import { useContext } from "react"
 import { ColeccionContext } from "../context/ColeccionContext"
+import { TarjetaAnime } from "../components/TarjetaAnime"
 
 const MiColeccion = () => {
 const { animes, setAnimes } = useContext(ColeccionContext)
@@ -18,10 +19,8 @@ console.log("Mi colección:", animes)
   {animes.length === 0 ? ( <p>Todavía no agregaste ningún anime a tu colección.</p>) :(
   <section>
   {animes.map((anime) => (
-      <article key={anime.id}>
-        <h2>{anime.title.english || anime.title.romaji}</h2>
-        <img src={anime.coverImage.large} alt={anime.title.romaji}/>
-        <p>Episodios: {anime.episodes || "No especificado"}</p>
+      <div key={anime.id}>
+        <TarjetaAnime anime={anime} />
         <p>Estado: {anime.estado || "Pendiente"}</p>
         <select value={anime.estado || "Pendiente"}
           onChange={(e) => actualizarEstado(anime.id, e.target.value)}>
@@ -30,7 +29,7 @@ console.log("Mi colección:", animes)
             <option value="Terminado">Terminado</option>
         </select>
         <button onClick={() => eliminarAnime(anime.id)}>Eliminar de mi colección</button>
-      </article>
+      </div>
     ))}
   </section>
 )}
