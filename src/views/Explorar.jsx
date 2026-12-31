@@ -32,7 +32,7 @@ const Explorar = () => {
 
   const generos = [...new Set(animes.flatMap((anime) => anime.genres))]
   const animesFiltrados = animes.filter((anime) => {
-    
+
   const coincideGenero = generoSeleccionado === "Todos" ||anime.genres.includes(generoSeleccionado)
 
   const nombreAnime = (anime.title.english || anime.title.romaji).toLowerCase()
@@ -65,19 +65,25 @@ const Explorar = () => {
   }, [])
 
   return (
-    <main>
+    <main className="Explorar">
       <h1>Explorar Anime</h1>
       <p>Encontrá tus animes y personajes favoritos.</p>
 
+      <div className="filtrosExplorar">
+      <div className="campoFiltro">
       <label htmlFor="busqueda">Buscar anime:</label>
-      <input type="text" id="busqueda" placeholder="Escribí el nombre de un anime..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)}/>
-      
+      <input type="text" id="busqueda" placeholder="🔍Escribí el nombre de un anime..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)}/>
+      </div>
+
+      <div className="campoFiltro">
       <label htmlFor="genero">Filtrar por género:</label>
       <select id="genero" value={generoSeleccionado} onChange={(e) => setGeneroSeleccionado(e.target.value)}>
-      <option value="Todos">Todos los géneros</option>
+      <option value="Todos">🌪️Todos los géneros</option>
 
       {generos.map((genero) => (<option key={genero} value={genero}>{traduccionesGeneros[genero] || genero} </option> ))}
       </select>
+      </div>
+      </div>
 
       {cargando && <p>Cargando animes...</p>}
       {error && <p>{error}</p>}
@@ -85,20 +91,20 @@ const Explorar = () => {
 {!cargando && !error && (
       <section>
       {animesFiltrados.length === 0 ? (<p>No encontramos animes de este género.</p>) : (
-        animesFiltrados.map((anime) => {
+        <div className="contenedorAnimes">
+        {animesFiltrados.map((anime) => {
            const animeGuardado = animesColeccion.some((animeColeccion) => animeColeccion.id === anime.id)
            return (
-          <div key={anime.id}>
+          <div className="itemAnime" key={anime.id}>
            <TarjetaAnime anime={anime} />
             <button onClick={() => agregarAnime(anime)} disabled={animeGuardado}>{animeGuardado ? "Ya está en tu colección" : "Agregar a mi colección"} </button>
           </div>
            )
-         })
+         })}
+         </div>
       )}
       </section>
       )}
     </main>
-  )
-}
-
+  )}
 export { Explorar }

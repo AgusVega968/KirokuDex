@@ -1,5 +1,810 @@
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* PALETA DE COLORES */
+:root {
+  --rosa-principal: rgb(245, 112, 148);
+  --azul-principal: rgb(37, 85, 244);
+  --lavanda: rgb(137, 120, 232);
+  --fondo: rgb(235, 242, 245);
+  --amarillo: rgb(243, 229, 63);
+  --blanco: rgb(255, 255, 255);
+  --texto: rgb(41, 36, 58);
+
+  --rosa-borde: rgba(245, 112, 148, 0.35);
+  --azul-hover: rgb(29, 65, 200);
+  --texto-secundario: rgb(105, 99, 125);
+  --lila-fondo: rgb(235, 231, 250);
+  --lila-texto: rgb(105, 92, 165);
+}
+
+/* ESTILOS GENERALES DEL SITIO */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* ENCABEZADO Y NAVEGACIÓN */
+.encabezado {
+  background: linear-gradient(
+    90deg,
+    var(--azul-principal) 0%,
+    var(--lavanda) 100%
+  );
+  color: var(--blanco);
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(43, 96, 230, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blanco);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.navegacion ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 12px;
+}
+
+.navegacion a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.navegacion a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.navegacion a.active {
+  background-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* TÍTULOS PRINCIPALES GENERALES */
+main > h1 {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 24px auto 6px;
+  text-align: center;
+  padding: 12px 30px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--blanco);
+  background: linear-gradient(
+    90deg,
+    var(--rosa-principal) 0%,
+    rgb(255, 158, 181) 45%,
+    var(--amarillo) 100%
+  );
+  border-radius: 12px;
+  line-height: 1.2;
+  -webkit-text-fill-color: var(--blanco);
+}
+
+main > h1::after {
+  content: none;
+}
+
+/* SUBTÍTULOS GENERALES */
+main > p {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 28px;
+  color: var(--texto-secundario);
+  font-size: 16px;
+}
+
+/* ==================================
+   COMPONENTE REUTILIZABLE: TARJETA
+   ================================== */
+
+.tarjetaAnime {
+  padding: 18px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.tarjetaTitulo {
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.tarjetaImagen {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.tarjetaEpisodios {
+  position: relative;
+  margin-top: -22px;
+  margin-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--texto);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.tarjetaEnlace {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.tarjetaEnlace::before {
+  content: "ⓘ";
+  font-size: 14px;
+}
+
+.tarjetaEnlace:hover {
+  background-color: var(--azul-hover);
+}
+
+/* =========================
+   ESTILOS EXCLUSIVOS DE EXPLORAR
+   ========================= */
+
+/* CONTENEDOR DE ANIMES */
+.Explorar .contenedorAnimes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 25px;
+  align-items: stretch;
+}
+
+/* TARJETA + BOTÓN COMO UN SOLO BLOQUE */
+.Explorar .itemAnime {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--blanco);
+  border: 2px solid var(--rosa-borde);
+  border-radius: 18px;
+  padding-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(245, 112, 148, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.Explorar .itemAnime:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(44, 98, 232, 0.15);
+  border-color: var(--rosa-principal);
+}
+
+/* BOTÓN AGREGAR A MI COLECCIÓN */
+.Explorar .itemAnime button {
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--rosa-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.Explorar .itemAnime button::before {
+  content: "+";
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.Explorar .itemAnime button:hover:not(:disabled) {
+  background-color: rgb(220, 76, 117);
+}
+
+.Explorar .itemAnime button:disabled {
+  background-color: var(--lila-fondo);
+  color: var(--lila-texto);
+  cursor: default;
+}
+
+.Explorar .itemAnime button:disabled::before {
+  content: "✓";
+  font-size: 14px;
+}
+
+/* BARRA DE BÚSQUEDA Y FILTROS */
+.Explorar .filtrosExplorar {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin: 24px 0 36px;
+  padding: 22px 26px;
+  background: linear-gradient(
+    180deg,
+    var(--blanco) 0%,
+    rgb(255, 237, 242) 100%
+  );
+  border: 2px solid var(--rosa-borde);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(245, 112, 148, 0.12);
+}
+
+/* CAMPOS DE FILTRO */
+.Explorar .campoFiltro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.Explorar .campoFiltro label {
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.Explorar .campoFiltro input,
+.Explorar .campoFiltro select {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border: 1.5px solid var(--rosa-borde);
+  border-radius: 12px;
+  background-color: var(--blanco);
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 18px 18px;
+  color: var(--texto);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Explorar .campoFiltro input::placeholder {
+  color: var(--texto-secundario);
+}
+
+.Explorar .campoFiltro input:focus,
+.Explorar .campoFiltro select:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 3px rgba(37, 85, 244, 0.15);
+}
+
+/* =========================
+   ESTILOS EXCLUSIVOS DE HOME
+   ========================= */
+
+/* BANNER DE BIENVENIDA */
+.home > h1 {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 12px;
+  text-align: center;
+  padding: 14px 42px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--blanco);
+  background: linear-gradient(
+    90deg,
+    var(--rosa-principal) 0%,
+    rgb(255, 158, 181) 60%,
+    var(--amarillo) 100%
+  );
+  border-radius: 12px;
+  transform: skewX(-10deg);
+  box-shadow: 0 8px 22px rgba(245, 112, 148, 0.28);
+  line-height: 1.2;
+}
+
+.home > p {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 28px;
+  color: var(--texto-secundario);
+  font-size: 16px;
+}
+
+/* SECCIÓN DE ACCESOS */
+.home > section:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 40px 0 50px;
+}
+
+.home > section:first-of-type > h2 {
+  grid-column: 1 / -1;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--texto);
+  margin-bottom: 4px;
+}
+
+.home > section:first-of-type > div {
+  background-color: var(--blanco);
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(41, 36, 58, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home > section:first-of-type > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(41, 36, 58, 0.12);
+}
+
+/* TARJETA EXPLORAR */
+.home > section:first-of-type > div:nth-of-type(1) {
+  background: linear-gradient(
+    180deg,
+    var(--blanco) 0%,
+    rgb(238, 244, 255) 100%
+  );
+  border: 2px solid rgba(37, 85, 244, 0.28);
+}
+
+/* TARJETA MI COLECCIÓN */
+.home > section:first-of-type > div:nth-of-type(2) {
+  background: linear-gradient(
+    180deg,
+    var(--blanco) 0%,
+    rgb(255, 237, 242) 100%
+  );
+  border: 2px solid var(--rosa-borde);
+}
+
+.home > section:first-of-type h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.home > section:first-of-type p {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.home > section:first-of-type a {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: auto;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.home > section:first-of-type > div:nth-of-type(1) a {
+  background-color: var(--azul-principal);
+}
+
+.home > section:first-of-type > div:nth-of-type(1) a:hover {
+  background-color: var(--azul-hover);
+}
+
+.home > section:first-of-type > div:nth-of-type(2) a {
+  background-color: var(--rosa-principal);
+}
+
+.home > section:first-of-type > div:nth-of-type(2) a:hover {
+  background-color: rgb(220, 76, 117);
+}
+
+/* SECCIÓN ANIMES DESTACADOS */
+.home > section:last-of-type > h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--texto);
+  margin-bottom: 20px;
+}
+
+.contenedorDestacados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* TARJETAS DE ANIMES DESTACADOS */
+.contenedorDestacados .tarjetaAnime {
+  background-color: var(--blanco);
+  border: 2px solid var(--rosa-borde);
+  border-radius: 18px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 8px 20px rgba(245, 112, 148, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contenedorDestacados .tarjetaAnime:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(44, 98, 232, 0.15);
+  border-color: var(--rosa-principal);
+}
+
+/* BOTÓN VER TODOS LOS ANIMES */
+.home > section:last-of-type > a {
+  display: block;
+  width: fit-content;
+  margin: 34px auto 0;
+  padding: 12px 28px;
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(37, 85, 244, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.home > section:last-of-type > a:hover {
+  background-color: var(--azul-hover);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   ESTILOS EXCLUSIVOS DE MI COLECCIÓN
+   ========================= */
+
+/* CUADRÍCULA DE ANIMES GUARDADOS */
+.contenedorColeccion {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 25px;
+  align-items: stretch;
+}
+
+/* BLOQUE DE CADA ANIME */
+.itemColeccion {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--blanco) 0%,
+    rgb(255, 237, 242) 100%
+  );
+  border: 2px solid var(--rosa-borde);
+  border-radius: 18px;
+  padding: 0 16px 18px;
+  box-shadow: 0 8px 20px rgba(245, 112, 148, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.itemColeccion:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(44, 98, 232, 0.15);
+}
+
+/* TARJETA DEL ANIME */
+.itemColeccion .tarjetaAnime {
+  flex: 1;
+}
+
+/* PANEL DE ESTADO */
+.controlEstado {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.controlEstado p {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.controlEstado select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--rosa-borde);
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.controlEstado select:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 3px rgba(37, 85, 244, 0.15);
+}
+
+/* BOTÓN ELIMINAR */
+.botonEliminar {
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--lavanda);
+  color: var(--blanco);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.botonEliminar:hover {
+  background-color: var(--lila-texto);
+  transform: translateY(-2px);
+}
+
+/* MENSAJE DE COLECCIÓN VACÍA */
+.miColeccion > p:last-child {
+  text-align: center;
+  margin: 45px auto;
+  padding: 24px;
+  max-width: 550px;
+  background-color: var(--blanco);
+  border: 2px solid var(--rosa-borde);
+  border-radius: 16px;
+  color: var(--texto-secundario);
+  box-shadow: 0 6px 18px rgba(245, 112, 148, 0.08);
+}
+/* =========================
+   ESTILOS EXCLUSIVOS DE DETALLE
+   ========================= */
+
+.detalleContenido {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 35px;
+  align-items: start;
+  background-color: var(--blanco);
+  border: 2px solid var(--rosa-borde);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 30px auto;
+  box-shadow: 0 8px 24px rgba(245, 112, 148, 0.12);
+}
+
+.detallePortada img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(41, 36, 58, 0.15);
+}
+
+.detalleInformacion h2 {
+  color: var(--texto);
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.detalleColeccion {
+  display: inline-block;
+  background-color: var(--lila-fondo);
+  color: var(--lila-texto);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.detalleDatos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.detalleDatos p {
+  color: var(--texto-secundario);
+  font-size: 15px;
+}
+
+.detalleDatos strong {
+  color: var(--texto);
+}
+
+.detalleDescripcion {
+  border-top: 1px solid var(--rosa-borde);
+  padding-top: 20px;
+}
+
+.detalleDescripcion h3 {
+  color: var(--azul-principal);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.detalleDescripcion p {
+  color: var(--texto-secundario);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* BOTÓN VOLVER EN DETALLE */
+
+.botonVolver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  margin: 20px 0 0;
+  background-color: var(--blanco);
+  color: var(--azul-principal);
+  border: 2px solid var(--azul-principal);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botonVolver:hover {
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+  transform: translateX(-3px);
+}
+/* PAGINA DE CONTACTO */
+
+.contacto {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: var(--blanco);
+  border: 2px solid var(--rosa-borde);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(245, 112, 148, 0.12);
+}
+
+.contacto h1 {
+  color: var(--azul-principal);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.contacto > p {
+  color: var(--texto-secundario);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.formularioContacto {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campoContacto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campoContacto label {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.campoContacto input,
+.campoContacto textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--rosa-borde);
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.campoContacto textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.campoContacto input:focus,
+.campoContacto textarea:focus {
+  outline: 2px solid var(--azul-principal);
+  border-color: transparent;
+}
+
+.botonContacto {
+  padding: 13px 20px;
+  background-color: var(--azul-principal);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botonContacto:hover:not(:disabled) {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.botonContacto:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mensajeExito {
+  padding: 12px;
+  background-color: #e4f6e9;
+  color: #246b3b;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.mensajeError {
+  padding: 12px;
+  background-color: #fde8e8;
+  color: #a52a2a;
+  border-radius: 10px;
+  text-align: center;
 }

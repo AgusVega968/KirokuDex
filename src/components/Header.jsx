@@ -1,12 +1,14 @@
-import {Link} from "react-router-dom"
+import {NavLink} from "react-router-dom"
 const Header = ()=> {
-    return (<header>
-        <h1>KirokuDex </h1>
-        <nav>
-            <li><Link to="/">Inicio</Link></li>
-            <li><Link to="/explorar">Explorar</Link></li>
-            <li><Link to="/mi-coleccion">Mi colección</Link></li>
-            <li><Link to="/contacto">Contacto</Link></li>
+    return (<header className="encabezado">
+        <h1 className="logo">KirokuDex </h1>
+        <nav className="navegacion">
+            <ul>
+            <li><NavLink to="/">Inicio</NavLink></li>
+            <li><NavLink to="/explorar">Explorar</NavLink></li>
+            <li><NavLink to="/mi-coleccion">Mi colección</NavLink></li>
+            <li><NavLink to="/contacto">Contacto</NavLink></li>
+            </ul>
         </nav>
     </header>
 )}

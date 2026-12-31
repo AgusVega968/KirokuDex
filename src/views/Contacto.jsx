@@ -44,31 +44,31 @@ const manejarEnvio = async(e) => { e.preventDefault()
   }
 
  return (
-  <main>
+  <main className="contacto">
     <h1>Contacto</h1>
     <p>¿Tenés alguna consulta o sugerencia? ¡Escribinos!</p>
 
   {enviado && (
-  <p>¡Tu mensaje fue enviado correctamente! Gracias por contactarte con KirokuDex.</p>
+  <p className="mensajeExito">¡Tu mensaje fue enviado correctamente! Gracias por contactarte con KirokuDex.</p>
     )}
-  {error && <p>{error}</p>}
+  {error && <p className="mensajeError">{error}</p>}
   {cargando && <p>Enviando mensaje...</p>}
 
-    <form onSubmit={manejarEnvio}>
-      <div>
+    <form className="formularioContacto" onSubmit={manejarEnvio}>
+      <div className="campoContacto">
         <label htmlFor="nombre">Nombre:</label>
         <input type="text" id="nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} required/>
       </div>
 
-      <div>
+      <div className="campoContacto">
         <label htmlFor="email">Correo electrónico:</label>
         <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
       </div>
-      <div>
+      <div className="campoContacto">
         <label htmlFor="mensaje">Mensaje:</label>
         <textarea id="mensaje" value={mensaje} onChange={(e) => setMensaje(e.target.value)} required/>
       </div>
-      <button type="submit" disabled={cargando}>
+      <button className="botonContacto" type="submit" disabled={cargando}>
       {cargando ? "Enviando..." : "Enviar mensaje"}
 </button>
     </form>

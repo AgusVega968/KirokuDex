@@ -24,7 +24,7 @@ useEffect(() => {
 }, [])
 
   return (
-    <main>
+    <main className="home">
       <h1>Bienvenido a KirokuDex</h1>
       <p>Descubrí el universo del anime, explorá nuevos títulos
         y organizá tus favoritos en tu propia colección.</p>
@@ -49,7 +49,7 @@ useEffect(() => {
    {cargando && <p>Cargando animes destacados...</p>}
    {error && <p>{error}</p>}
    {!cargando && !error && (
-    <div>
+    <div className="contenedorDestacados">
       {animes.map((anime) => (
         <TarjetaAnime key={anime.id} anime={anime} />
       ))}
