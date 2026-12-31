@@ -1,12 +1,17 @@
 import { useParams } from "react-router-dom"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import { obtenerAnimePorId } from "../services/anilist"
+import { ColeccionContext } from "../context/ColeccionContext"
 
 const DetalleAnime = () => {
   const { id } = useParams()
+  const { animes, setAnimes } = useContext(ColeccionContext)
   const [anime, setAnime] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
+  const animeGuardado = animes.some(
+  (animeColeccion) => animeColeccion.id === Number(id)
+)
 
   useEffect(() => {
     const cargarAnime = async () => {
@@ -31,6 +36,8 @@ const DetalleAnime = () => {
        {error && <p>{error}</p>}
        {anime && (
         <section>
+          {animeGuardado ? (
+        <p>Este anime ya está en tu colección.</p>) : (<p>Este anime todavía no está en tu colección.</p>)}
           <h2>{anime.title.english || anime.title.romaji}</h2>
           <img src={anime.coverImage.large} alt={anime.title.romaji}/>
 

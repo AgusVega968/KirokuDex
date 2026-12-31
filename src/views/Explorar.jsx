@@ -45,12 +45,15 @@ const Explorar = () => {
 
 {!cargando && !error && (
       <section>
-        {animes.map((anime) => (
+        {animes.map((anime) => {
+           const animeGuardado = animesColeccion.some((animeColeccion) => animeColeccion.id === anime.id)
+           return (
           <div key={anime.id}>
            <TarjetaAnime anime={anime} />
-            <button onClick={() => agregarAnime(anime)}> Agregar a mi colección </button>
+            <button onClick={() => agregarAnime(anime)} disabled={animeGuardado}>{animeGuardado ? "Ya está en tu colección" : "Agregar a mi colección"} </button>
           </div>
-        ))}
+           )
+        })}
       </section>
       )}
     </main>
