@@ -7,6 +7,7 @@ import { Contacto } from "../views/Contacto"
 import { Header } from "../components/Header"
 import { ProveedorColeccion } from "../context/ColeccionContext"
 import { DetalleAnime } from "../views/DetalleAnime"
+import { Footer } from "../components/Footer"
 
 const RouterApp = () => {
   return (
@@ -20,6 +21,7 @@ const RouterApp = () => {
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/anime/:id" element={<DetalleAnime />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
     </ProveedorColeccion>
   )
