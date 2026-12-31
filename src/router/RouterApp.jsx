@@ -6,6 +6,7 @@ import { MiColeccion } from "../views/MiColeccion"
 import { Contacto } from "../views/Contacto"
 import { Header } from "../components/Header"
 import { ProveedorColeccion } from "../context/ColeccionContext"
+import { DetalleAnime } from "../views/DetalleAnime"
 
 const RouterApp = () => {
   return (
@@ -17,6 +18,7 @@ const RouterApp = () => {
         <Route path="/explorar" element={<Explorar />} />
         <Route path="/mi-coleccion" element={<MiColeccion />} />
         <Route path="/contacto" element={<Contacto />} />
+        <Route path="/anime/:id" element={<DetalleAnime />} />
       </Routes>
     </BrowserRouter>
     </ProveedorColeccion>
