@@ -31,7 +31,7 @@ const obtenerAnimes = async () => {
 const obtenerAnimePorId = async (id) => {
   const consulta = `
     query ($id: Int) {
-      Media(id: $id, type: ANIME, isAdult: false) {
+      Media(id: $id, type: ANIME, isAdult: false, sort: POPULARITY_DESC) {
         id title {  romaji english }
         coverImage {large }
         episodes
