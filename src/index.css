@@ -93,13 +93,8 @@ main > h1 {
   font-size: 40px;
   font-weight: 800;
   letter-spacing: -0.8px;
-  color: var(--blanco);
-  background: linear-gradient(
-    90deg,
-    var(--rosa-principal) 0%,
-    rgb(255, 158, 181) 45%,
-    var(--amarillo) 100%
-  );
+  color: rgb(235, 231, 250);
+  background:rgb(252, 172, 241);
   border-radius: 12px;
   line-height: 1.2;
   -webkit-text-fill-color: var(--blanco);
@@ -809,7 +804,7 @@ main > p {
 }
 /* FOOTER */
 .piePagina {
-  background-color: #1e1e2f;
+  background-color: #59d6d8;
   color: #ffffff;
   padding: 30px 20px;
   margin-top: 50px;
