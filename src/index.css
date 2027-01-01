@@ -31,6 +31,9 @@ body {
 
 /* ENCABEZADO Y NAVEGACIÓN */
 .encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   background: linear-gradient(
     90deg,
     var(--azul-principal) 0%,
