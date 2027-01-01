@@ -2,13 +2,15 @@
 
 **KirokuDex** es una aplicación web desarrollada con React que permite explorar animes, consultar información detallada y crear una colección personal de títulos favoritos.
 
-##  Funcionalidades
+## Funcionalidades
 
 - **Inicio:** bienvenida y selección de animes destacados.
 - **Explorar animes:** catálogo de animes obtenido desde la API de AniList.
+- **Carga de más animes:** permite ampliar el catálogo de 50 en 50 mediante un botón.
 - **Buscador:** búsqueda de animes por nombre.
 - **Filtro por género:** permite filtrar el catálogo según el género seleccionado.
 - **Detalle del anime:** muestra información como portada, episodios, géneros, puntuación, estado y sinopsis.
+- **Calificación personal:** permite calificar cada anime de 1 a 5 estrellas.
 - **Mi colección:** permite agregar, consultar, actualizar el estado y eliminar animes de una colección personal.
 - **Almacenamiento local:** la colección se guarda en `localStorage` para conservar los datos al recargar la página.
 - **Contacto:** formulario con validación y envío de mensajes mediante Web3Forms.
@@ -68,7 +70,7 @@ Para ejecutar el proyecto localmente:
 
 5. Abrir en el navegador la dirección que indique Vite, normalmente `http://localhost:5173/`.
 
-##  Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 src/
@@ -88,10 +90,14 @@ src/
 - `services/`: funciones para consultar las APIs.
 - `views/`: páginas principales de la aplicación.
 
-##  Autora
+## Estado del proyecto
 
-Proyecto desarrollado como trabajo práctico para aplicar conocimientos de React, JavaScript y desarrollo web.
+Proyecto finalizado. Aplicación desarrollada con React y JavaScript.
+
+## Autora
+
+Proyecto desarrollado como trabajo práctico Final para aplicar conocimientos de React, JavaScript y desarrollo web.
 
 ---
 
-**KirokuDex — Descubrí, explorá y organizá tus animes favoritos.** 
+**KirokuDex — Descubrí, explorá ,califica y organizá tus animes favoritos.**
