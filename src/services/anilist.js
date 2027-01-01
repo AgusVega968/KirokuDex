@@ -1,8 +1,8 @@
-const obtenerAnimes = async () => {
+const obtenerAnimes = async (pagina = 1) => {
   const consulta = `
     query {
-      Page(page: 1, perPage: 20) {
-        media(type: ANIME, isAdult: false) {
+      Page(page: ${pagina}, perPage: 50) {
+        media(type: ANIME, isAdult: false, sort: POPULARITY_DESC) {
           id title {romaji english}
           coverImage {large }
           episodes 
@@ -31,7 +31,7 @@ const obtenerAnimes = async () => {
 const obtenerAnimePorId = async (id) => {
   const consulta = `
     query ($id: Int) {
-      Media(id: $id, type: ANIME, isAdult: false, sort: POPULARITY_DESC) {
+      Media(id: $id, type: ANIME, isAdult: false) {
         id title {  romaji english }
         coverImage {large }
         episodes
@@ -39,6 +39,17 @@ const obtenerAnimePorId = async (id) => {
         description
         averageScore
         status
+        characters(page: 1, perPage: 6, sort: ROLE) {
+      edges { role 
+      node {id
+      name {full
+      }
+      image {
+        large
+      }
+    }
+  }
+}
       }
     }
   `

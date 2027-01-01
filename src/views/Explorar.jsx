@@ -29,6 +29,8 @@ const Explorar = () => {
   const [error, setError] = useState(null)
   const [generoSeleccionado, setGeneroSeleccionado] = useState("Todos")
   const [busqueda, setBusqueda] = useState("")
+  const [pagina, setPagina] = useState(1)
+  const [cargandoMas, setCargandoMas] = useState(false)
 
   const generos = [...new Set(animes.flatMap((anime) => anime.genres))]
   const animesFiltrados = animes.filter((anime) => {
@@ -48,10 +50,28 @@ const Explorar = () => {
   return [...animesActuales, { ...anime, estado: "Pendiente" }]
   })
 }
+  const cargarMasAnimes = async () => {
+  try {
+    setCargandoMas(true)
+    setError(null)
+
+    const siguientePagina = pagina + 1
+    const datos = await obtenerAnimes(siguientePagina)
+
+    setAnimes((animesActuales) => [...animesActuales, ...datos])
+    setPagina(siguientePagina)
+
+  } catch (error) {
+    console.error("Error al cargar más animes:", error)
+    setError("No pudimos cargar más animes. Intentá nuevamente.")
+  } finally {
+    setCargandoMas(false)
+  }
+}
   useEffect(() => {
     const cargarAnimes = async () => {
       try {
-       const datos = await obtenerAnimes()
+       const datos = await obtenerAnimes(1)
         setAnimes(datos)
       } catch (error) {
         console.error("Error al cargar los animes:", error)
@@ -89,6 +109,7 @@ const Explorar = () => {
       {error && <p>{error}</p>}
 
 {!cargando && !error && (
+      <>
       <section>
       {animesFiltrados.length === 0 ? (<p>No encontramos animes de este género.</p>) : (
         <div className="contenedorAnimes">
@@ -104,6 +125,12 @@ const Explorar = () => {
          </div>
       )}
       </section>
+      <div className="contenedorCargarMas">
+    <button onClick={cargarMasAnimes} disabled={cargandoMas}>
+    {cargandoMas ? "Cargando..." : "Cargar más animes"}
+    </button>
+  </div>
+  </>
       )}
     </main>
   )}
